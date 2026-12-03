@@ -6,44 +6,54 @@ KEJAR 6
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alone At Last* - Stand Alone Crew Portal</title>
+  <title>PUNK ROCK PORTAL</title>
   <style>
     * {
       box-sizing: border-box;
-      font-family: 'Segoe UI', Arial, sans-serif;
+      font-family: 'Courier New', Courier, monospace, Arial, sans-serif;
     }
     body {
-      background-color: #0f172a;
-      color: #e2e8f0;
+      background-color: #0d0d0d;
+      color: #f5f5f5;
       margin: 0;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
+      border: 8px solid #cc0000;
     }
 
     /* --- STYLE LOGIN --- */
     .login-box {
-      background: #1e293b;
+      background: #141414;
       padding: 32px;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      border: 3px dashed #cc0000;
+      box-shadow: 6px 6px 0px #cc0000;
       width: 100%;
       max-width: 360px;
-      border: 1px solid #334155;
+    }
+    .punk-logo {
+      text-align: center;
+      font-size: 48px;
+      font-weight: 900;
+      color: #cc0000;
+      margin-bottom: 5px;
+      text-shadow: 2px 2px #fff;
     }
     .login-box h2 {
       margin-top: 0;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       text-align: center;
-      color: #f8fafc;
-      letter-spacing: 1px;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
     }
     .login-subtitle {
       text-align: center;
-      font-size: 13px;
-      color: #94a3b8;
+      font-size: 12px;
+      color: #888;
       margin-bottom: 24px;
+      text-transform: uppercase;
     }
     .form-group {
       margin-bottom: 16px;
@@ -51,29 +61,30 @@ KEJAR 6
     .form-group label {
       display: block;
       margin-bottom: 6px;
-      font-size: 14px;
-      color: #cbd5e1;
+      font-size: 13px;
+      color: #ccc;
+      text-transform: uppercase;
+      font-weight: bold;
     }
     .form-group input {
       width: 100%;
       padding: 10px 12px;
-      background: #0f172a;
-      border: 1px solid #475569;
-      border-radius: 6px;
+      background: #000;
+      border: 2px solid #444;
       color: #fff;
       font-size: 14px;
     }
     .form-group input:focus {
       outline: none;
-      border-color: #ef4444;
+      border-color: #cc0000;
     }
     .show-pass {
       display: flex;
       align-items: center;
       gap: 6px;
       margin-top: 8px;
-      font-size: 13px;
-      color: #94a3b8;
+      font-size: 12px;
+      color: #aaa;
       cursor: pointer;
     }
     .show-pass input {
@@ -82,23 +93,26 @@ KEJAR 6
     }
     .btn-login {
       width: 100%;
-      padding: 11px;
-      background-color: #dc2626;
+      padding: 12px;
+      background-color: #cc0000;
       color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-size: 15px;
+      border: 2px solid #fff;
+      font-size: 16px;
       font-weight: bold;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.2s;
+      box-shadow: 3px 3px 0px #fff;
+      transition: all 0.1s ease;
     }
     .btn-login:hover {
-      background-color: #b91c1c;
+      background-color: #fff;
+      color: #cc0000;
+      box-shadow: 3px 3px 0px #cc0000;
     }
     #pesan {
       margin-top: 14px;
       text-align: center;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
     }
 
@@ -109,36 +123,35 @@ KEJAR 6
       width: 100%;
       min-height: 100vh;
       flex-direction: column;
-      background-color: #0f172a;
+      background-color: #0d0d0d;
     }
     .navbar {
-      background-color: #1e293b;
+      background-color: #000;
       color: #fff;
       padding: 16px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #334155;
+      border-bottom: 4px solid #cc0000;
     }
     .navbar h3 {
       margin: 0;
       font-size: 18px;
-      color: #f8fafc;
-      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
     .btn-logout {
-      background-color: #334155;
-      color: #f8fafc;
-      border: none;
+      background-color: #222;
+      color: #fff;
+      border: 2px solid #cc0000;
       padding: 8px 16px;
-      border-radius: 6px;
       cursor: pointer;
       font-size: 13px;
       font-weight: bold;
-      transition: background 0.2s;
+      text-transform: uppercase;
     }
     .btn-logout:hover {
-      background-color: #475569;
+      background-color: #cc0000;
     }
     .dashboard-content {
       padding: 28px;
@@ -147,19 +160,18 @@ KEJAR 6
       margin: 0 auto;
     }
     .welcome-card {
-      background: #1e293b;
+      background: #141414;
       padding: 24px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      border: 2px solid #444;
+      border-left: 6px solid #cc0000;
       margin-bottom: 24px;
-      border-left: 4px solid #dc2626;
     }
     .welcome-card h2 {
       margin-top: 0;
-      color: #f8fafc;
+      color: #fff;
     }
     .welcome-card p {
-      color: #94a3b8;
+      color: #aaa;
       margin-bottom: 0;
     }
     .stats-grid {
@@ -168,32 +180,30 @@ KEJAR 6
       gap: 18px;
     }
     .stat-card {
-      background: #1e293b;
+      background: #141414;
       padding: 22px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-      border: 1px solid #334155;
+      border: 2px solid #333;
+      box-shadow: 4px 4px 0px #222;
     }
     .stat-card h4 {
       margin: 0 0 10px 0;
-      color: #f87171;
+      color: #cc0000;
       font-size: 14px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
     }
     .stat-card p {
       margin: 0;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: bold;
-      color: #f1f5f9;
+      color: #fff;
       line-height: 1.4;
     }
     .stat-card span {
       display: block;
-      font-size: 13px;
-      color: #94a3b8;
+      font-size: 12px;
+      color: #888;
       margin-top: 6px;
-      font-weight: normal;
     }
   </style>
 </head>
@@ -201,8 +211,9 @@ KEJAR 6
 
   <!-- HALAMAN LOGIN -->
   <div class="login-box" id="loginSection">
-    <h2>ALONE AT LAST*</h2>
-    <div class="login-subtitle">Stand Alone Crew Portal</div>
+    <div class="punk-logo">Ⓐ</div>
+    <h2>PUNK ROCK</h2>
+    <div class="login-subtitle">No Rules / Underground Portal</div>
     <form id="loginForm">
       <div class="form-group">
         <label for="username">Username</label>
@@ -215,7 +226,7 @@ KEJAR 6
           <input type="checkbox" id="togglePassword"> Tampilkan password
         </label>
       </div>
-      <button type="submit" class="btn-login">Masuk Portal</button>
+      <button type="submit" class="btn-login">Masuk Circle</button>
       <p id="pesan"></p>
     </form>
   </div>
@@ -224,31 +235,31 @@ KEJAR 6
   <!-- HALAMAN DASBOR -->
   <div class="dashboard-container" id="dashboardSection">
     <nav class="navbar">
-      <h3>ALONE AT LAST* — Portal Fans</h3>
+      <h3>Ⓐ PUNK ZONE — Area Bebas</h3>
       <button class="btn-logout" id="logoutBtn">Keluar</button>
     </nav>
 
     <main class="dashboard-content">
       <div class="welcome-card">
-        <h2>Selamat datang di area eksklusif, <span id="userDisplay" style="color: #f87171;">Admin</span>!</h2>
-        <p>Kamu telah terhubung ke pusat informasi resmi komunitas Stand Alone Crew.</p>
+        <h2>Selamat datang di moshpit, <span id="userDisplay" style="color: #cc0000;">Admin</span>!</h2>
+        <p>Sistem independen berhasil diakses tanpa kompromi.</p>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <h4>Album Ikonik</h4>
-          <p>Jiwa (2008)</p>
-          <span>Album penuh yang memuat hit legendaris "Muak Untuk Memuja".</span>
+          <h4>Gerakan</h4>
+          <p>DIY (Do It Yourself)</p>
+          <span>Semangat independen tanpa campur tangan korporat.</span>
         </div>
         <div class="stat-card">
-          <h4>Lagu Terkenal</h4>
-          <p>Amarah, Senyum & Air Mata</p>
-          <span>Lagu andalan dari mini album debut *Sendiri Vs. Dunia* (2004).</span>
+          <h4>Ideologi</h4>
+          <p>Anarki & Kebebasan</p>
+          <span>Menentang penindasan dan aturan yang membatasi.</span>
         </div>
         <div class="stat-card">
-          <h4>Komunitas</h4>
-          <p>Stand Alone Crew</p>
-          <span>Basis penggemar setia yang menemani perjalanan AAL sejak 2002.</span>
+          <h4>Subkultur</h4>
+          <p>Punk Rock & Hardcore</p>
+          <span>Musik cepat, lirik jujur, dan perlawanan sosial.</span>
         </div>
       </div>
     </main>
@@ -302,8 +313,8 @@ KEJAR 6
         localStorage.setItem("loggedInUser", username);
         tampilkanDasbor(username);
       } else {
-        pesan.style.color = "#f87171";
-        pesan.textContent = "Username atau password salah!";
+        pesan.style.color = "#cc0000";
+        pesan.textContent = "Akses ditolak! Cek username/password.";
       }
     });
 
